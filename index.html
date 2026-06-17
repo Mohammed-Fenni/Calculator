@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5 text-center">
+
+    <h1>Calculator</h1>
+
+    <input type="number" id="num1" class="form-control mb-3" placeholder="First Number">
+
+    <input type="number" id="num2" class="form-control mb-3" placeholder="Second Number">
+
+    <button onclick="add()" class="btn btn-primary">
+        +
+    </button>
+
+    <button onclick="minus()" class="btn btn-danger">
+        -
+    </button>
+
+    <button onclick="multiply()" class="btn btn-success">
+        ×
+    </button>
+
+    <button onclick="divide()" class="btn btn-warning">
+        ÷
+    </button>
+
+    <h2 class="mt-4">
+        Result :
+        <span id="result">0</span>
+    </h2>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
