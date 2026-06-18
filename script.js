@@ -1,61 +1,71 @@
-function add(){
-    if (!verifierChamps()) {
-        return;
+
+function verifierChamps() {
+    let num1 = document.getElementById("num1").value;
+    let num2 = document.getElementById("num2").value;
+
+    if (num1 === "" || num2 === "") {
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Veuillez remplir tous les champs"
+        });
+        return false;
     }
+    return true;
+}
+
+
+function add() {
+    if (verifierChamps() === false) return;
+
+    let num1 = Number(document.getElementById("num1").value);
+    let num2 = Number(document.getElementById("num2").value);
+    
+    document.getElementById("result").innerHTML =(num1 + num2);
+}
+
+// 3. دالة الطرح
+function minus() {
+    if (verifierChamps() === false) return;
 
     let num1 = Number(document.getElementById("num1").value);
     let num2 = Number(document.getElementById("num2").value);
 
-    document.getElementById("result").innerHTML = num1 + num2;
+    document.getElementById("result").innerHTML =(num1 - num2);
 }
 
-function minus(){
-    if (!verifierChamps()) {
-        return;
-    }
+// 4. دالة الضرب
+function multiply() {
+    if (verifierChamps() === false) return;
+
     let num1 = Number(document.getElementById("num1").value);
     let num2 = Number(document.getElementById("num2").value);
 
-    document.getElementById("result").innerHTML = num1 - num2;
+    document.getElementById("result").innerHTML =(num1 * num2);
 }
 
-function multiply(){
-    if (!verifierChamps()) {
-        return;
-    }
+// 5. دالة القسمة (مع حماية القسمة على صفر)
+function divide() {
+    if (verifierChamps() === false) return;
+
     let num1 = Number(document.getElementById("num1").value);
     let num2 = Number(document.getElementById("num2").value);
 
-    document.getElementById("result").innerHTML = num1 * num2;
-}
-
-function divide(){
-    if (!verifierChamps()) {
+    if (num2 === 0) {
+        Swal.fire({
+            icon: "error",
+            title: "Erreur",
+            text: "Impossible de diviser par zéro!"
+        });
         return;
     }
-    let num1 = Number(document.getElementById("num1").value);
-    let num2 = Number(document.getElementById("num2").value);
 
-    document.getElementById("result").innerHTML = num1 / num2;
+    document.getElementById("result").innerHTML =(num1 / num2);
 }
 
-document.getElementById("clearBtn").addEventListener("click", function(){
+// 6. دالة زر المسح (تكتب في آخر الملف)
+document.getElementById("clearBtn").addEventListener("click", function() {
     document.getElementById("num1").value = "";
     document.getElementById("num2").value = "";
-})
-
- function verifierChamps() {
-    let num1 = (document.getElementById("num1").value)
-    let num2 = (document.getElementById("num2").value)
-    if(num1 === "" || num2 === "") {
-       Swal.fire({
-        icon: "error",
-        title: "Oops...",
-        text: "Veuillez remplir tous les champs",
-       })
-        return false;
-
-   return true;
-}
-
- }
+    document.getElementById("result").innerHTML = "Result : 0";
+});
